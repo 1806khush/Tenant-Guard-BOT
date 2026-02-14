@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | TenantGuard</title>
+    <link rel="stylesheet" href="/static/style_auth.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Floating Widget Button -->
+    <button id="auth-widget-btn" aria-label="Toggle Login">
+        <i class="fas fa-sign-in-alt"></i>
+    </button>
+
+    <!-- Backdrop -->
+    <div id="auth-backdrop"></div>
+
+    <!-- Floating Auth Container -->
+    <div id="auth-widget-container">
+        <div class="auth-card">
+            <header>
+                <h1>🏠 TenantGuard</h1>
+                <p>Your personal housing rights assistant</p>
+            </header>
+
+            <div class="tabs" id="tabs-container">
+                <button class="tab-btn active" id="tab-login">Login</button>
+                <button class="tab-btn" id="tab-register">Register</button>
+            </div>
+
+            <div class="error-banner hidden" id="error-banner"></div>
+            <div class="success-banner hidden" id="success-banner"></div>
+
+            <!-- Login Form -->
+            <form id="login-form" class="auth-form active">
+                <div class="form-group">
+                    <label for="login-email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="login-email" 
+                        required 
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input 
+                        type="password" 
+                        id="login-password" 
+                        required 
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                    >
+                </div>
+                <button type="submit" class="submit-btn">Log In</button>
+                <a href="#" class="forgot-link" id="show-forgot-password">Forgot Password?</a>
+            </form>
+
+            <!-- Register Form -->
+            <form id="register-form" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="reg-name">Full Name</label>
+                    <input 
+                        type="text" 
+                        id="reg-name" 
+                        required 
+                        placeholder="Jane Doe"
+                        autocomplete="name"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="reg-email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="reg-email" 
+                        required 
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="reg-password">Password</label>
+                    <input 
+                        type="password" 
+                        id="reg-password" 
+                        required 
+                        placeholder="Create a strong password"
+                        autocomplete="new-password"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="reg-confirm">Confirm Password</label>
+                    <input 
+                        type="password" 
+                        id="reg-confirm" 
+                        required 
+                        placeholder="Confirm your password"
+                        autocomplete="new-password"
+                    >
+                </div>
+                <button type="submit" class="submit-btn">Create Account</button>
+            </form>
+
+            <!-- Forgot Password Form -->
+            <form id="forgot-password-form" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="forgot-email">Email Address</label>
+                    <input 
+                        type="email" 
+                        id="forgot-email" 
+                        required 
+                        placeholder="you@example.com"
+                        autocomplete="email"
+                    >
+                </div>
+                <p class="info-text">
+                    Enter your email address and we'll send you a link to reset your password.
+                    <strong>Check the server console for the reset link.</strong>
+                </p>
+                <button type="submit" class="submit-btn">Send Reset Link</button>
+                <a href="#" class="forgot-link" id="back-to-login">Back to Login</a>
+            </form>
+
+            <!-- Reset Password Form -->
+            <form id="reset-password-form" class="auth-form hidden">
+                <div class="form-group">
+                    <label for="new-password">New Password</label>
+                    <input 
+                        type="password" 
+                        id="new-password" 
+                        required 
+                        placeholder="Enter new password"
+                        autocomplete="new-password"
+                    >
+                </div>
+                <div class="form-group">
+                    <label for="confirm-new-password">Confirm New Password</label>
+                    <input 
+                        type="password" 
+                        id="confirm-new-password" 
+                        required 
+                        placeholder="Confirm new password"
+                        autocomplete="new-password"
+                    >
+                </div>
+                <button type="submit" class="submit-btn">Reset Password</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/static/auth.js"></script>
+</body>
+</html>

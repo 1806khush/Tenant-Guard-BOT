@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TenantGuard | Chat</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <!-- Floating Chat Widget Button -->
+    <button id="chat-widget-btn" aria-label="Toggle Chat">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <!-- Backdrop -->
+    <div id="chat-backdrop"></div>
+
+    <!-- Floating Chat Container -->
+    <div id="chat-widget-container">
+        <!-- Sidebar -->
+        <div id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h2>History</h2>
+                <button id="close-sidebar" class="icon-btn-small" aria-label="Close Sidebar">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <button id="new-chat-btn" class="new-chat-btn">
+                <i class="fas fa-plus"></i>
+                New Chat
+            </button>
+            <div id="session-list" class="session-list">
+                <div class="loading-small">Loading sessions...</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="chat-container">
+                <header>
+                    <div class="header-left">
+                        <button id="toggle-sidebar" aria-label="Toggle Sidebar">
+                            <i class="fas fa-bars"></i>
+                        </button>
+                        <h1>🏠 TenantGuard</h1>
+                    </div>
+                    
+                    <div class="user-controls">
+                        <a href="/profile-page" class="icon-btn" title="Profile">
+                            <i class="fas fa-user-circle"></i>
+                        </a>
+                        <button id="upload-btn-trigger" class="icon-btn" title="Upload Document">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                        </button>
+                        <button id="logout-btn" class="icon-btn" title="Logout">
+                            <i class="fas fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </header>
+                
+                <div id="messages">
+                    <div class="message assistant">
+                        Hello! I'm TenantGuard, your personal housing rights assistant. I have access to your uploaded documents and local housing laws. How can I help you today?
+                    </div>
+                </div>
+
+                <div class="typing-indicator" id="typing-indicator">
+                    <span></span><span></span><span></span>
+                </div>
+
+                <div class="input-container">
+                    <div class="input-wrapper">
+                        <textarea id="user-input" placeholder="Message TenantGuard..." rows="1"></textarea>
+                        <button id="send-btn" aria-label="Send Message">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="upload-modal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" aria-label="Close Modal">&times;</button>
+            <h2>Upload Document</h2>
+            
+            <div class="upload-area" id="drop-area">
+                <i class="fas fa-file-pdf"></i>
+                <p>Click or drag PDF file here to upload</p>
+                <input type="file" id="file-input" accept=".pdf" hidden>
+            </div>
+            
+            <div id="progress-container" class="hidden">
+                <p id="progress-text">Uploading...</p>
+                <div class="progress-bar">
+                    <div class="progress-fill"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

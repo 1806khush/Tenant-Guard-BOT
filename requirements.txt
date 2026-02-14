@@ -1,0 +1,9 @@
+flask
+flask-cors
+flask-login
+flask-bcrypt
+mysql-connector-python
+pinecone
+requests
+python-dotenv
+PyPDF2

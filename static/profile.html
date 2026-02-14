@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | TenantGuard</title>
+    <link rel="stylesheet" href="/static/documents.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        #profile-widget-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #0d8a6a 100%);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9998;
+            transition: var(--transition);
+            color: white;
+            font-size: 28px;
+        }
+
+        #profile-widget-btn:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-xl);
+        }
+
+        #profile-widget-btn.active {
+            background: #ef4444;
+        }
+
+        #profile-backdrop {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(2px);
+            z-index: 9997;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+        }
+
+        #profile-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #profile-widget-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.9);
+            width: 90%;
+            max-width: 900px;
+            height: 85vh;
+            max-height: 720px;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #profile-widget-container.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        .profile-card {
+            padding: 24px;
+        }
+
+        .user-info {
+            text-align: center;
+            padding: 20px;
+            margin-bottom: 24px;
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+        }
+
+        .user-avatar {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, #0d8a6a 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 12px;
+            font-size: 28px;
+            color: white;
+        }
+
+        .user-info h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--text-primary);
+        }
+
+        .user-info p {
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-box {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid var(--border-color);
+        }
+
+        .stat-box:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent-primary);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .danger-zone {
+            border-top: 1px solid var(--border-color);
+            margin-top: 24px;
+            padding-top: 20px;
+        }
+
+        .danger-zone h3 {
+            color: #dc2626;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .danger-zone p {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-bottom: 12px;
+            line-height: 1.6;
+        }
+
+        .btn-danger {
+            background: #dc2626;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-danger:hover {
+            background: #b91c1c;
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .loading-profile {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-secondary);
+        }
+
+        .loading-profile i {
+            font-size: 40px;
+            margin-bottom: 12px;
+            display: block;
+            color: var(--text-tertiary);
+        }
+
+        @media (max-width: 768px) {
+            #profile-widget-container {
+                width: 100%;
+                height: 100%;
+                max-width: none;
+                max-height: none;
+                border-radius: 0;
+                top: 0;
+                left: 0;
+                transform: translateY(100%);
+            }
+
+            #profile-widget-container.active {
+                transform: translateY(0);
+            }
+
+            .profile-card {
+                padding: 20px 16px;
+            }
+
+            .user-avatar {
+                width: 56px;
+                height: 56px;
+                font-size: 24px;
+            }
+
+            .user-info h2 {
+                font-size: 18px;
+            }
+
+            .stat-number {
+                font-size: 28px;
+            }
+
+            #profile-widget-btn {
+                bottom: 16px;
+                right: 16px;
+                width: 56px;
+                height: 56px;
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Widget Button -->
+    <button id="profile-widget-btn" aria-label="Toggle Profile">
+        <i class="fas fa-user"></i>
+    </button>
+
+    <!-- Backdrop -->
+    <div id="profile-backdrop"></div>
+
+    <!-- Floating Profile Container -->
+    <div id="profile-widget-container">
+        <div class="container">
+            <header>
+                <div class="header-left">
+                    <a href="/chat-interface" class="back-link">
+                        <i class="fas fa-arrow-left"></i> Back to Chat
+                    </a>
+                </div>
+                <h1>👤 My Profile</h1>
+                <p>Manage your account settings and preferences</p>
+            </header>
+
+            <div class="documents-container">
+                <div id="loading-profile" class="loading-profile">
+                    <i class="fas fa-spinner fa-spin"></i>
+                    <p>Loading profile...</p>
+                </div>
+
+                <div id="profile-content" class="profile-card hidden">
+                    <div class="user-info">
+                        <div class="user-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <h2 id="user-name">Loading...</h2>
+                        <p id="user-email">...</p>
+                    </div>
+
+                    <div class="stat-grid">
+                        <div class="stat-box">
+                            <span class="stat-number" id="chat-count">-</span>
+                            <span class="stat-label">Total Conversations</span>
+                        </div>
+                        <div class="stat-box">
+                            <span class="stat-number" id="doc-count">-</span>
+                            <span class="stat-label">Documents Uploaded</span>
+                        </div>
+                    </div>
+
+                    <div class="danger-zone">
+                        <h3>
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Danger Zone
+                        </h3>
+                        <p>
+                            Deleting your account is permanent and cannot be undone. 
+                            All your conversations, uploaded documents, and data will be permanently erased.
+                        </p>
+                        <button class="btn-danger" onclick="deleteAccount()">
+                            <i class="fas fa-trash-alt" style="margin-right: 6px;"></i>
+                            Delete Account
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        //  FLOATING WIDGET TOGGLE
+        // ==========================================
+        let isProfileWidgetOpen = false;
+
+        const profileWidgetBtn = document.getElementById('profile-widget-btn');
+        const profileWidgetContainer = document.getElementById('profile-widget-container');
+        const profileBackdrop = document.getElementById('profile-backdrop');
+
+        if (profileWidgetBtn) {
+            profileWidgetBtn.addEventListener('click', () => {
+                isProfileWidgetOpen = !isProfileWidgetOpen;
+                
+                if (isProfileWidgetOpen) {
+                    profileWidgetContainer.classList.add('active');
+                    profileBackdrop.classList.add('active');
+                    profileWidgetBtn.classList.add('active');
+                    profileWidgetBtn.querySelector('i').className = 'fas fa-times';
+                    document.body.style.overflow = 'hidden';
+                } else {
+                    profileWidgetContainer.classList.remove('active');
+                    profileBackdrop.classList.remove('active');
+                    profileWidgetBtn.classList.remove('active');
+                    profileWidgetBtn.querySelector('i').className = 'fas fa-user';
+                    document.body.style.overflow = '';
+                }
+            });
+        }
+
+        // Close widget when clicking backdrop
+        if (profileBackdrop) {
+            profileBackdrop.addEventListener('click', () => {
+                if (profileWidgetBtn) profileWidgetBtn.click();
+            });
+        }
+
+        // Auto-open widget on page load
+        setTimeout(() => {
+            if (profileWidgetBtn && !isProfileWidgetOpen) {
+                profileWidgetBtn.click();
+            }
+        }, 300);
+
+        // ==========================================
+        //  PROFILE FUNCTIONALITY
+        // ==========================================
+        window.onload = async () => {
+            const loadingEl = document.getElementById('loading-profile');
+            const contentEl = document.getElementById('profile-content');
+            
+            try {
+                const res = await fetch('/api/profile-stats');
+                
+                if (res.status === 401) {
+                    window.location.href = '/login';
+                    return;
+                }
+                
+                const data = await res.json();
+                
+                document.getElementById('user-name').innerText = data.name;
+                document.getElementById('user-email').innerText = data.email;
+                document.getElementById('chat-count').innerText = data.chat_count;
+                document.getElementById('doc-count').innerText = data.doc_count;
+                
+                loadingEl.classList.add('hidden');
+                contentEl.classList.remove('hidden');
+            } catch(e) {
+                console.error(e);
+                loadingEl.innerHTML = `
+                    <i class="fas fa-exclamation-circle" style="color: #dc2626;"></i>
+                    <p style="color: #dc2626;">Failed to load profile data</p>
+                `;
+            }
+        };
+
+        async function deleteAccount() {
+            const confirmText = prompt(
+                "This action cannot be undone!\n\n" +
+                "Type 'DELETE' in capital letters to confirm account deletion:"
+            );
+            
+            if (confirmText === 'DELETE') {
+                const finalConfirm = confirm(
+                    "Are you absolutely sure? All your data will be permanently deleted."
+                );
+                
+                if (finalConfirm) {
+                    try {
+                        await fetch('/api/delete-account', { method: 'POST' });
+                        alert("Your account has been deleted. You will now be redirected.");
+                        window.location.href = '/';
+                    } catch(e) {
+                        alert("Failed to delete account. Please try again.");
+                    }
+                }
+            } else if (confirmText !== null) {
+                alert("Account deletion cancelled. Text did not match 'DELETE'.");
+            }
+        }
+    </script>
+</body>
+</html>
